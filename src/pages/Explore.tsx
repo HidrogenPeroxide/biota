@@ -51,14 +51,14 @@ export function Explore() {
   // /life-data/explore?lat=..&lng=..&radius=50&place=..&d1=..&d2=..).
   const latParam = params.get('lat')
   const lngParam = params.get('lng')
-  const geo =
-    latParam && lngParam
-      ? {
-          lat: Number(latParam),
-          lng: Number(lngParam),
-          radius: Number(params.get('radius')) || 50,
-        }
-      : null
+  const radiusParam = params.get('radius')
+  const geo = useMemo(() => {
+    if (!latParam || !lngParam) return null
+    const lat = Number(latParam)
+    const lng = Number(lngParam)
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null
+    return { lat, lng, radius: Number(radiusParam) || 50 }
+  }, [latParam, lngParam, radiusParam])
   const place = params.get('place')
   const d1 = params.get('d1') ?? undefined
   const d2 = params.get('d2') ?? undefined

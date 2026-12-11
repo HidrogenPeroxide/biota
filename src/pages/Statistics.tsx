@@ -80,6 +80,21 @@ export function Statistics() {
         </header>
 
         <div className="container-wide space-y-20 py-20 md:space-y-28 md:py-28">
+          {/* Qinghai species catalogs */}
+          <section>
+            <Reveal>
+              <SectionTitle
+                icon={<BookOpen className="h-5 w-5" />}
+                eyebrow={t('stats.catalog.eyebrow')}
+                title={t('stats.catalog.title')}
+                desc={t('stats.catalog.desc')}
+              />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <SpeciesCatalog />
+            </Reveal>
+          </section>
+
           {/* Diversity — treemap + sunburst */}
           <section>
             <Reveal>
@@ -125,21 +140,6 @@ export function Statistics() {
                 </ChartCard>
               </Reveal>
             </div>
-          </section>
-
-          {/* Qinghai species catalogs */}
-          <section>
-            <Reveal>
-              <SectionTitle
-                icon={<BookOpen className="h-5 w-5" />}
-                eyebrow={t('stats.catalog.eyebrow')}
-                title={t('stats.catalog.title')}
-                desc={t('stats.catalog.desc')}
-              />
-            </Reveal>
-            <Reveal delay={0.1}>
-              <SpeciesCatalog />
-            </Reveal>
           </section>
 
           {/* Top species + observers */}

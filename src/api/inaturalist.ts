@@ -160,9 +160,8 @@ export async function fetchTaxonChildren(
     `/taxa${qs({
       parent_id: parentId,
       is_active: true,
-      rank_level: 'gen,sp',
       per_page: perPage,
-      order: 'name',
+      order: 'asc',
       order_by: 'name',
     })}`,
     1000 * 60 * 10,
